@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Mapa Interactivo</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        body { margin: 0; }
+        #mapa {
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="mapa"></div>
+
+    <script>
+        const lugares = [
+            {"LUGAR": "Leticia", "LATITUD": 4.203388888888889, "LONGITUD": -69.93594444444444},
+            {"LUGAR": "San Andrés", "LATITUD": 12.576777777777778, "LONGITUD": -81.72036111111111},
+            {"LUGAR": "Tumaco", "LATITUD": 1.8034166666666667, "LONGITUD": -78.80716666666666},
+            {"LUGAR": "Yopal", "LATITUD": 5.349277777777777, "LONGITUD": -72.39966666666667},
+            {"LUGAR": "Quibdó", "LATITUD": 5.695583333333333, "LONGITUD": -76.66616666666667},
+            {"LUGAR": "Florencia", "LATITUD": 1.61525, "LONGITUD": -75.60336111111111},
+            {"LUGAR": "Arauca", "LATITUD": 7.0863888888888885, "LONGITUD": -70.76283333333333},
+            {"LUGAR": "Riohacha", "LATITUD": 11.54225, "LONGITUD": -72.90688888888888},
+            {"LUGAR": "Mitú", "LATITUD": 1.2520833333333334, "LONGITUD": -70.23352777777777},
+            {"LUGAR": "Inírida", "LATITUD": 3.8687777777777776, "LONGITUD": -67.92297222222222},
+            {"LUGAR": "Pto. Carreño", "LATITUD": 6.1866666666666665, "LONGITUD": -67.48555555555555},
+            {"LUGAR": "San José del Guaviare", "LATITUD": 2.5794166666666665, "LONGITUD": -72.64572222222222},
+            {"LUGAR": "Puerto Leguízamo", "LATITUD": -0.19833333333333333, "LONGITUD": -74.78361111111111},
+            {"LUGAR": "Armenia", "LATITUD": 4.536972222222222, "LONGITUD": -75.68066666666666},
+            {"LUGAR": "Barrancabermeja", "LATITUD": 7.070638888888889, "LONGITUD": -73.85694444444445},
+            {"LUGAR": "Bucaramanga", "LATITUD": 7.118666666666667, "LONGITUD": -73.12280555555556},
+            {"LUGAR": "Cali", "LATITUD": 3.45164, "LONGITUD": -76.53198}
+        ];
+
+        const mapa = L.map('mapa').setView([4.5, -74], 5);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(mapa);
+
+        const bounds = [];
+
+        lugares.forEach(p => {
+            L.marker([p.LATITUD, p.LONGITUD])
+                .addTo(mapa)
+                .bindPopup(`<strong>${p.LUGAR}</strong><br>
+                Lat: ${p.LATITUD}<br>Lon: ${p.LONGITUD}`);
+
+            bounds.push([p.LATITUD, p.LONGITUD]);
+        });
+
+        mapa.fitBounds(bounds);
+    </script>
+
+</body>
+</html>
+
